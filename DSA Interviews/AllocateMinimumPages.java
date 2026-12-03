@@ -57,12 +57,5 @@ public class AllocateMinimumPages {
         return low;
     }
 
-    public static void main(String[] args) {
 
-        int[] arr = {12, 34, 67, 90};
-        int m = 2;
-
-        int ans = allocatePages(arr, m);
-        System.out.println("Minimum pages: " + ans);
-    }
 }
