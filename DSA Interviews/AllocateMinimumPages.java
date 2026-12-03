@@ -1,4 +1,4 @@
-public class AllocateMinimumPages {
+public class AllocateMinimumPages {      ///  Smallest possible "maximum pages per student"
 
     public static void main(String[] args) {
         int[] arr = {12, 34, 67, 90};
@@ -30,7 +30,7 @@ public class AllocateMinimumPages {
 
         int n = arr.length;
 
-        // If students are more than books
+        // Students cannot be more than the no. of available books
         if (m > n) {
             return -1;
         }
