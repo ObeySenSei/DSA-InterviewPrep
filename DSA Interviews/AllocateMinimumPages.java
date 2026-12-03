@@ -1,5 +1,13 @@
 public class AllocateMinimumPages {
 
+    public static void main(String[] args) {
+        int[] arr = {12, 34, 67, 90};
+        int m = 2;
+
+        int ans = allocatePages(arr, m);
+        System.out.println("Minimum pages: " + ans);
+    }
+
     public static int countStudents(int[] arr, int pages) {
 
         int students = 1;
@@ -15,7 +23,6 @@ public class AllocateMinimumPages {
                 pagesAllocated = arr[i];
             }
         }
-
         return students;
     }
 
@@ -56,6 +63,4 @@ public class AllocateMinimumPages {
         }
         return low;
     }
-
-
 }
