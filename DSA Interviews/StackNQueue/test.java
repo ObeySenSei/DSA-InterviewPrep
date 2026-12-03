@@ -1,5 +1,4 @@
 package StackNQueue;
-
 import java.util.Stack;
 
 public class test {
