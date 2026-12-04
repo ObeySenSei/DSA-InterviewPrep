@@ -22,7 +22,7 @@ public class BFS {
                 if (!visited[neighbor]) {               // Only when a neighbor is not visited
                     visited[neighbor] = true;
 
-                    queue.add(neighbor);
+                    queue.add(neighbor);                // add the neighbor node, i.e, 1...then 2
                 }
             }
         }
