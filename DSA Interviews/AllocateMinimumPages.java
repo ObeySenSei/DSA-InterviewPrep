@@ -41,9 +41,13 @@ public class AllocateMinimumPages {      ///  Smallest possible "maximum pages p
         // Find minimum and maximum search boundaries
         for (int i = 0; i < n; i++) {
 
-            low = Math.max(low, arr[i]);
-            high += arr[i];
+            low = Math.max(low, arr[i]);        // Will store the max value (book) in the Array.
+            high += arr[i];                     // High value will keep on incrementing to the max available page value.
         }
+        /**  arr = {12, 34, 67, 90}, n = 4
+         *   low = 90   : A student assigned this book must read all 90 pages since books cannot be split.
+         *   high = 203 : Total pages across all books. One student reading every book takes 203 pages.
+         */
 
         // Binary Search
         while (low <= high) {
@@ -52,13 +56,10 @@ public class AllocateMinimumPages {      ///  Smallest possible "maximum pages p
             int students = countStudents(arr, mid);
 
             if (students <= m) {
-                // Possible answer, try smaller maximum
-                high = mid - 1;
+                high = mid - 1;    // Possible answer, try smaller maximum
 
             } else {
-
-                // Need more pages capacity
-                low = mid + 1;
+                low = mid + 1;     // Need more pages capacity  (if students > m)
             }
         }
         return low;
