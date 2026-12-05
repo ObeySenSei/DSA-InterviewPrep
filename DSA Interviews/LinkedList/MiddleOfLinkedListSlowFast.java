@@ -15,7 +15,7 @@ public class MiddleOfLinkedListSlowFast  {
 
         while (fast != null && fast.next != null){
             slow = slow.next;
-            fast = fast.next.next;
+            fast = fast.next.next;          // When fast reaches NULL, the slow pointer is guaranteed to point towards the Middle Node.
         }
         return slow;
     }
