@@ -13,7 +13,7 @@ public class FlattenDoublyLinkedList {
     }
 
     private static Node flatten(Node head) {
-        if(head == null) return head;
+        if(head == null) return head;   // linked list is empty, return null because there is nothing to flatten. This is called a base case or null check.
 
         Node current = head;
 
