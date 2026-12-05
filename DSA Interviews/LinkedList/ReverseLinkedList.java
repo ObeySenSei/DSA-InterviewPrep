@@ -23,7 +23,7 @@ public class ReverseLinkedList {
             prev = curr;            // Move prev forward
             curr = next;            // Move curr forward
         }
-        return prev;
+        return prev;                // Prev pointer will point to the new head by the time the program finishes
     }
 
     public static void printList(Node head) {
