@@ -2,92 +2,83 @@ package LinkedList;
 import java.util.HashMap;
 
 public class test {
-    static class Node{
-        int key;
+    static class Node {
         int value;
-        Node prev, next;
-        Node(int key, int value){
+        Node next, random;
+
+        Node(int value) {
             this.value = value;
-            this.key = key;
         }
     }
-    public int capacity;
-    public HashMap<Integer, Node> map;
-    Node head, tail;
+    public static Node copiedRandomPointers(Node head){
 
-    public test (int capacity){
-        if (capacity <= 0 ){
-            throw new IllegalArgumentException("Capacity has to be positive");
+        if(head == null) return null;
+
+        HashMap<Node,Node> map = new HashMap<>();
+
+        Node newHead = new Node(head.value);           // Here we have created a new head for our copied LL
+
+        Node oldTemp = head.next;   // will point to the next element of the original LL
+        Node newTemp = newHead;     // will point to the current head of the new LL.
+
+        map.put(head,newHead);      // Store both the heads of old and new LL in our H-Map.
+
+        while(oldTemp != null){
+            Node copyNode = new Node(oldTemp.value);
+            map.put(oldTemp,copyNode);                 // Store 13,13
+
+            newTemp.next = copyNode;         // 1 connects with 2.
+
+            oldTemp = oldTemp.next;
+            newTemp = newTemp.next;
         }
-        this.capacity = capacity;
-        this.map = new HashMap<>();
-        head = new Node(-1,-1);
-        tail = new Node(-1,-1);
+        // Re-Assign random pointers
 
-        head.next = tail;     // form the connection both ways
-        tail.prev = head;
-    }
+        oldTemp = head;
+        newTemp = newHead;
 
-    public void put (int key, int value){
-        // Case 1
-        if(map.containsKey(key)){
-            Node oldNode = map.get(key);
-            delete(oldNode);
-            map.remove(key);
+        while(newTemp != null){
+            newTemp.random = map.get(oldTemp.random);
+            oldTemp = oldTemp.next;
+            newTemp = newTemp.next;
         }
-        if(capacity == map.size()){
-            Node LRUNode = tail.prev;
-            delete(LRUNode);
-            map.remove(LRUNode.key);
-        }
-        Node newNode = new Node (key, value);
-        addNode(newNode);
-        map.put(key, newNode);
+        return head;
     }
+    public static void print(Node head){
+        Node temp = head;
 
-    private void addNode(Node newNode) {
+        while(temp != null){
+            int randomValue;
+            if(temp.random == null){
+                randomValue = -1;
+            } else {
+                randomValue = temp.random.value;
+            }
+            System.out.println("Node: " + temp.value + " Random Pointer: " + randomValue);
+            temp = temp.next;
+       }
 
-        Node oldNext = head.next;            /// First we save the value by starting from head
-
-        head.next = newNode;
-        oldNext.prev = newNode;
-
-        newNode.prev = head;
-        newNode.next = oldNext;
-    }
-
-    private void delete(Node oldNode) {
-        Node oldPrev = oldNode.prev;
-        Node oldNext = oldNode.next;    // OldNode has the only valid value here
-
-        oldPrev.next = oldNext;
-        oldNext.prev = oldPrev;
-    }
-    private int get(int key){
-        if(!map.containsKey(key)){
-            return -1;
-        }
-        Node oldNode = map.get(key);       // Once we have found the key we need to move the Node from LRU to MRU
-
-        delete(oldNode);
-        addNode(oldNode);
-
-        return oldNode.value;
     }
 
     public static void main(String[] args) {
+        Node head = new Node(1);
+        Node second = new Node(2);
+        Node third = new Node(3);
 
-        test cache = new test (2);
-        cache.put(1,10);
-        cache.put(2,20);
-        System.out.println(cache.get(1));
-        cache.put(3,30);
-        System.out.println(cache.get(2));
-        cache.put(4,40);
-        System.out.println(cache.get(1));
-        System.out.println(cache.get(3));
-        System.out.println(cache.get(4));
+        head.next = second;
+        second.next = third;
 
+        head.random = third;
+        second.random = head;
+        third.random = second;
+
+        System.out.println("Original LL: ");
+        print(head);
+
+        Node copied =  copiedRandomPointers(head);
+
+        System.out.println("Original LL: ");
+        print(copied);
     }
-
 }
+

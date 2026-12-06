@@ -25,7 +25,7 @@ public class CopyLLWithRandomPointers {
         Node oldTemp = head.next;                  /// Initialize oldTemp pointer to point to the next element
         Node newTemp = newHead;                    /// Initialize oldTemp pointer to point to head
 
-        map.put(head, newHead);                    /// Store the head node in our Map
+        map.put(head, newHead);                    /// Store the head nodes in our Map
 
         // Step 4: Copy all nodes and their next connections
         while (oldTemp != null) {
@@ -37,7 +37,7 @@ public class CopyLLWithRandomPointers {
             newTemp.next = copyNode;                 //  We then connect 1 with copyNode (2)
 
             oldTemp = oldTemp.next;                  //  oldTemp moves from Original 2 to Original 3.
-            newTemp = newTemp.next;                  // newTemp moves from Copy 1 to Copy 2.
+            newTemp = newTemp.next;                  //  newTemp moves from Copy 1 to Copy 2.
         }
 
         // Step 5: Assign random pointers            // By this point, the first loop has copied every node and ends with oldTemp == null.
@@ -47,7 +47,7 @@ public class CopyLLWithRandomPointers {
 
         while (oldTemp != null) {    /// oldTemp.random points to original Node 3; look up its copy in the map and assign it to newTemp.random.
 
-            newTemp.random = map.get(oldTemp.random);
+            newTemp.random = map.get(oldTemp.random);  // oldTemp.random here, we are finding the node that the original random pointer points to,  looking up its copy in the HashMap which is 3, and assigning that copy to the new node's random pointer i.e to 1
 
             oldTemp = oldTemp.next;        // oldTemp moves to Original Node 2.
             newTemp = newTemp.next;        // newTemp moves to Copy Node 2.
@@ -62,7 +62,7 @@ public class CopyLLWithRandomPointers {
     // Print the list
     public static void printList(Node head) {
 
-        Node temp = head;          //  We use temp so we don't move or lose our actual head.
+        Node temp = head;          //  We use temp so we don't move or lose our actual head. Basically our head will keep changing to find the random pointers in every Node.
 
         while (temp != null) {     //  We keep printing nodes until we reach the end of the linked list.
             int randomValue;
@@ -115,7 +115,9 @@ public class CopyLLWithRandomPointers {
  I use a HashMap to store the mapping between each original node and its corresponding copied node.
  In the first traversal, I create all the copied nodes and establish their next pointers.
  In the second traversal, I assign the random pointers using the HashMap.
- Finally, I return the head of the copied list.
+
+
+ Finally, I return the head of the copied list so the caller can access the entire copied list through its NEXT connections.
 
 
 
