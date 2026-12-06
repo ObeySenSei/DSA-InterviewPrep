@@ -1,52 +1,94 @@
 package LinkedList;
+import java.util.HashMap;
 
 public class test {
     static class Node {
-        int value;
-        Node next;
+        int key, value;
+        Node prev, next;
 
-        Node (int value){
+        Node (int key, int value){
             this.value = value;
+            this.key = key;
         }
     }
-    public static Node reverse (Node head){
-        Node prev = null;
-        Node current = head;   // Should be pointing to the head initially
-        Node next = null;
+    private int capacity;
+    private HashMap<Integer,Node> map ;
+    private Node head;
+    private Node tail;
 
-        while(current != null){  // current is bound to reach null by the time the LL is reversed
+    public test (int capacity){
+        this.capacity = capacity;
+        map = new HashMap<>();
+        head = new Node(-1,-1);
+        tail = new Node(-1,-1);
 
-            next = current.next;
-            current.next = prev;  // establish the link
-
-            prev = current;
-            current = next;
-        }
-        return prev;   // Previous will point to the new head by the time the program finishes
+        head.next = tail;
+        tail.prev = head;
     }
-    public static void print(Node head){
-        Node current = head;
+    private void addNode(Node newNode){
 
-        while(current != null){
-            System.out.print(current.value + " -> ");
-            current = current.next;
+        Node oldNext = head.next;      // Store the original next
+
+        head.next = newNode;     // head will now point to new
+        oldNext.prev = newNode;     // original will then point to new
+
+        newNode.next = oldNext;
+        newNode.prev = head;
+    }
+    private void delete (Node oldNode){
+        Node oldPrev = oldNode.prev;
+        Node oldNext = oldNode.next;
+
+        oldNext.prev = oldNext;
+        oldPrev.next = oldPrev;
+    }
+    private int get (int key){
+        if(!map.containsKey(key)){
+            return -1;
         }
-        System.out.println("null");
+        Node oldNode = map.get(key);
+        // Then we need to move the Node from LRU to MRU
+        delete(oldNode);
+        addNode(oldNode);
+
+        return oldNode.value;
+    }
+
+    public void put(int key, int value){
+        if(map.containsKey(key)){
+            Node oldNode = map.get(key);
+            delete(oldNode);
+            map.remove(key);
+        }
+        if (map.size() == capacity){   // Then we have to delete the Node at the Tail (LRU NODE)
+
+            Node LRUNode = tail.prev;  // Say tail is (Dummy -1,-1) so Dummy.prev -> LRU Node
+            map.remove(LRUNode.key);
+            delete (LRUNode);
+        }
+
+        Node newNode = new Node (key, value);
+        addNode(newNode);
+        map.put(key,newNode);
     }
 
     public static void main(String[] args) {
-        Node head = new Node(1);
-        head.next = new Node(2);
-        head.next.next = new Node(3);
-        head.next.next.next = new Node(4);
-        head.next.next.next.next = new Node(5);
+        test cache = new LRUCache(2);
 
-        System.out.println("Original");
-        print(head);
+        cache.put(1, 10);
+        cache.put(2, 20);
 
-        head = reverse(head);
+        System.out.println(cache.get(1)); // 10
 
-        System.out.println("After Reversing");
-        print(head);
+        cache.put(3, 30);
+
+        System.out.println(cache.get(2)); // -1
+
+        cache.put(4, 40);
+
+        System.out.println(cache.get(1)); // -1
+        System.out.println(cache.get(3)); // 30
+        System.out.println(cache.get(4)); // 40
+
     }
 }

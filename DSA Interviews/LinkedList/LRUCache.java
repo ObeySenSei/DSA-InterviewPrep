@@ -14,93 +14,90 @@ public class LRUCache {
             this.value = value;
         }
     }
-
     private int capacity;
-
     private HashMap<Integer, Node> map;
-
     private Node head;
     private Node tail;
 
     public LRUCache(int capacity) {
 
-        this.capacity = capacity;
+        this.capacity = capacity;    // We are storing the maximum number of elements the cache can hold.  Eg: test cache = new test(3);
 
-        map = new HashMap<>();
+        map = new HashMap<>();       // We create an empty HashMap to store key-node pairs.  Eg: Node(1, 10)
 
-        head = new Node(-1, -1);
-        tail = new Node(-1, -1);
+        head = new Node(-1, -1);     // Creating head and tail nodes with values initialized to (-1,-1) since the
+        tail = new Node(-1, -1);     // don't represent actual cache entries. Dummy Nodes. When we insert actual elements, they go between head and tail.
 
         head.next = tail;
-        tail.prev = head;
+        tail.prev = head;            // Connecting head and tail. Initially, the cache is empty. There are no actual cache nodes between them yet.
     }
 
-    // Remove a node from the doubly linked list
-    private void removeNode(Node node) {
+    private void addNode(Node newNode) {
 
-        Node previousNode = node.prev;
-        Node nextNode = node.next;
+        Node oldNext = head.next;        ///  1 <-> 3. First we store 3 to insert 2 in the middle.    1.next = 3
 
-        previousNode.next = nextNode;
-        nextNode.prev = previousNode;
+        head.next = newNode;             /// Joining the connection of newNode with   head.next and OLDNext.prev
+        oldNext.prev = newNode;          /// Then we rejoin 1.next to 2 (newNode). And 3.prev = 2
+
+        newNode.next = oldNext;         /// Re-Joining the connection of newNode back to head and OLDNext.
+        newNode.prev = head;            ///  2 joins 1  newNode.prev = head  &&  2 joins 3  newNode.next = oldNext.
     }
 
-    // Insert a node immediately after head
-    private void insertAtFront(Node node) {
+    // STEP 4: Delete a node
+    private void delNode(Node oldNode) {
 
-        Node firstNode = head.next;
+        Node oldPrev = oldNode.prev;       // First get them as trackers.  Old Prev - Node at front of the Node that is about to be deleted. ( Get the node immediately before oldNode say 1)
+        Node oldNext = oldNode.next;       // Old Next - Node at back/right of the Node that is about to be deleted.  (Get the node immediately after oldNode say 3)
 
-        head.next = node;
-        node.prev = head;
-
-        node.next = firstNode;
-        firstNode.prev = node;
+        oldPrev.next = oldNext;            // Connect the previous node (1) to the next node (3)
+        oldNext.prev = oldPrev;            // Connect the next node (3) back to the previous node (1)
     }
 
-    // Get the value of a key
+    // STEP 5: Get value using key
     public int get(int key) {
+        if (!map.containsKey(key)) return -1;
 
-        if (!map.containsKey(key)) {
-            return -1;
-        }
+        Node oldNode = map.get(key);
 
-        Node node = map.get(key);
+        // Then we need to move the Node from LRU to MRU
+        delNode(oldNode);                     // Removes (1,1) from LRU
+        addNode(oldNode);            // Adds (1,1) to front MRU
 
-        // This key has been recently used.
-        removeNode(node);
-        insertAtFront(node);
-
-        return node.value;
+        return oldNode.value;
     }
+    /** We don't need to remove and reinsert the key-node entry in the HashMap because the node itself remains the same.
+     I only update its position in the Doubly Linked List by removing it from its current position and moving it to the front.
+     The HashMap already points to the correct node.  **/
 
-    // Insert or update a key-value pair
+
+    // STEP 6 & 7: Insert or update key-value pair
     public void put(int key, int value) {
 
-        // If key already exists
+        /// Case 1:
         if (map.containsKey(key)) {
 
-            Node existingNode = map.get(key);
-            existingNode.value = value;
-
-            removeNode(existingNode);
-            insertAtFront(existingNode);
-
-            return;
+            Node oldNode = map.get(key);
+            delNode(oldNode);               // Delete the OldNode which contains the same Key Value from LL.
+            map.remove(key);                // Also remove it from the Hashmap.
         }
 
-        // If cache is full
+        /// Case 2:
         if (map.size() == capacity) {
 
-            Node leastRecentlyUsed = tail.prev;
-            removeNode(leastRecentlyUsed);
-            map.remove(leastRecentlyUsed.key);
-        }
+            Node LRUNode = tail.prev;     // If our Cache is full, we need to delete the Tail Node (LRU node) from our LL.
 
-        // Create a new node
+            map.remove(LRUNode.key);     // We are deleting the actual cache node immediately before the dummy tail (-1,-1)
+            delNode(LRUNode);    // head <-> Node(3,30) <-> Node(2,20) <-> Node(1,10) <-> tail.  So tail.prev = Node 1,10.         head.next = Most Recently Used (Node 3,30)
+        }                                // Why remove from H-Map ? Because we don't want the HashMap to contain a reference to a node that is no longer part of our cache.
+                                         // Why from LL ? Because we don't want that node to remain connected to our linked list.
+
+
+        /// Case 2: Else just insert a new node in our LL at the front.
         Node newNode = new Node(key, value);
-        insertAtFront(newNode);
+        addNode(newNode);
         map.put(key, newNode);
     }
+
 
     public static void main(String[] args) {
 
@@ -122,3 +119,32 @@ public class LRUCache {
         System.out.println(cache.get(4)); // 40
     }
 }
+/**
+
+ I would use a HashMap and a Doubly Linked List. The HashMap provides O(1) lookup, while the Doubly Linked List maintains
+ the order of recently used elements. Whenever a key is accessed, I move its node to the front. (MRU)
+ When the cache becomes full, I remove the node at the tail, which represents the (LRU) element.
+ Both get and put operations take O(1) time.
+
+ Delete Node DryRun : Suppose our linked list is:
+
+ head <-> Node(3) <-> Node(2) <-> Node(1) <-> tail
+
+            We want to delete Node(2).
+
+ Step 1: To Get the previous and next nodes.
+ Node oldPrev = oldNode.prev;
+ Node oldNext = oldNode.next;
+
+ Node(3) <-> [Node(2)] <-> Node(1)
+ ↑                       ↑
+ oldPrev                 oldNext
+
+ Step 2: Connect the previous node to the next node. oldPrev.next = oldNext;
+ Now Node(3) points forward to Node(1).
+
+ Step 3: Connect the next node back to the previous node. oldNext.prev = oldPrev;
+ Now Node(1) points backward to Node(3).
+
+
+ */
