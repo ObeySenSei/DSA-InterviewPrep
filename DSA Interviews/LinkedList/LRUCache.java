@@ -20,6 +20,9 @@ public class LRUCache {
     private Node tail;
 
     public LRUCache(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive");
+        }
 
         this.capacity = capacity;    // We are storing the maximum number of elements the cache can hold.  Eg: test cache = new test(3);
 
@@ -32,7 +35,7 @@ public class LRUCache {
         tail.prev = head;            // Connecting head and tail. Initially, the cache is empty. There are no actual cache nodes between them yet.
     }
 
-    private void addNode(Node newNode) {
+    private void addNode(Node newNode) {  /// Start from Head, save head.next = Old.
 
         Node oldNext = head.next;        ///  1 <-> 3. First we store 3 to insert 2 in the middle.    1.next = 3
 
@@ -44,7 +47,7 @@ public class LRUCache {
     }
 
     // STEP 4: Delete a node
-    private void delNode(Node oldNode) {
+    private void delNode(Node oldNode) {  /// Tracker Concept
 
         Node oldPrev = oldNode.prev;       // First get them as trackers.  Old Prev - Node at front of the Node that is about to be deleted. ( Get the node immediately before oldNode say 1)
         Node oldNext = oldNode.next;       // Old Next - Node at back/right of the Node that is about to be deleted.  (Get the node immediately after oldNode say 3)
@@ -145,6 +148,46 @@ public class LRUCache {
 
  Step 3: Connect the next node back to the previous node. oldNext.prev = oldPrev;
  Now Node(1) points backward to Node(3).
+
+
+
+
+
+ Let's understand why capacity 0 creates a problem in your put() method.
+ 1. Normally, our cache has a positive capacity
+ Suppose: LRUCache cache = new LRUCache(2);
+
+ Initially, our Doubly Linked List looks like: head <-> tail
+
+ After inserting two elements:  head <-> Node(2,20) <-> Node(1,10) <-> tail
+ Now: Node LRUNode = tail.prev;
+
+ Gives us Node(1,10), which is the actual least recently used node.
+ Everything works correctly.
+
+ 2. What happens if capacity is 0?
+ Suppose: LRUCache cache = new LRUCache(0);
+
+ Our linked list is still: head <-> tail
+ Now we call: cache.put(1, 10);
+
+ Your code checks: if (map.size() == capacity)
+
+ Both values are 0, so the condition is true.
+
+ Then: Node LRUNode = tail.prev;
+
+
+ But look at the linked list:  head <-> tail
+                                 ↑
+                               tail.prev
+ tail.prev is the dummy head, not an actual cache node!
+
+ Consequently: map.remove(LRUNode.key);
+
+
+ Attempts to remove key -1, and:  delete(LRUNode);
+ Attempts to delete the dummy head, which breaks our linked list.
 
 
  */
