@@ -4,7 +4,7 @@ public class ClimbingStairSpaceOptimized {
 
     public static int countWays(int n){
 
-        int first = 1;    // stores basCase n = 1
+        int first = 1;      // stores basCase n = 1
         int second = 2;     // stores basCase n = 2   Stores f(2)
 
         int result = first;                  // store the value of 2 in array
