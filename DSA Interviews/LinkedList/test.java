@@ -75,10 +75,9 @@ public class test {
         System.out.println("Original LL: ");
         print(head);
 
-        Node copied =  copiedRandomPointers(head);
 
         System.out.println("Original LL: ");
-        print(copied);
+        print(copiedRandomPointers(head));
     }
 }
 
