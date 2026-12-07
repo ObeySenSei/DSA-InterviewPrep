@@ -1,83 +1,65 @@
 package LinkedList;
-import java.util.HashMap;
 
 public class test {
     static class Node {
         int value;
-        Node next, random;
-
+        Node next;
         Node(int value) {
             this.value = value;
         }
     }
-    public static Node copiedRandomPointers(Node head){
+    public static Node reverseGroup(Node head, int k){
 
-        if(head == null) return null;
-
-        HashMap<Node,Node> map = new HashMap<>();
-
-        Node newHead = new Node(head.value);           // Here we have created a new head for our copied LL
-
-        Node oldTemp = head.next;   // will point to the next element of the original LL
-        Node newTemp = newHead;     // will point to the current head of the new LL.
-
-        map.put(head,newHead);      // Store both the heads of old and new LL in our H-Map.
-
-        while(oldTemp != null){
-            Node copyNode = new Node(oldTemp.value);
-            map.put(oldTemp,copyNode);                 // Store 13,13
-
-            newTemp.next = copyNode;         // 1 connects with 2.
-
-            oldTemp = oldTemp.next;
-            newTemp = newTemp.next;
-        }
-        // Re-Assign random pointers
-
-        oldTemp = head;
-        newTemp = newHead;
-
-        while(newTemp != null){
-            newTemp.random = map.get(oldTemp.random);
-            oldTemp = oldTemp.next;
-            newTemp = newTemp.next;
-        }
-        return head;
-    }
-    public static void print(Node head){
         Node temp = head;
+        int count = 0;
 
-        while(temp != null){
-            int randomValue;
-            if(temp.random == null){
-                randomValue = -1;
-            } else {
-                randomValue = temp.random.value;
+        while(count < k){
+            if (temp == null){
+                return head;
             }
-            System.out.println("Node: " + temp.value + " Random Pointer: " + randomValue);
             temp = temp.next;
-       }
+            count++;
+        }
+        Node nextGroupHead = reverseGroup(temp,k);
 
+        temp = head;
+        count = 0;
+
+        while (count < k){
+            Node next = temp.next;
+            temp.next = nextGroupHead;
+
+            nextGroupHead = temp;
+            temp = next;
+            count ++;
+        }
+        return nextGroupHead;
     }
+    public static void printList(Node head){
+        Node current = head;
+
+        while (current != null){
+            System.out.print(current.value + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }
+
 
     public static void main(String[] args) {
         Node head = new Node(1);
-        Node second = new Node(2);
-        Node third = new Node(3);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
 
-        head.next = second;
-        second.next = third;
+        int k = 3;
 
-        head.random = third;
-        second.random = head;
-        third.random = second;
+        System.out.println("Before Reversal: ");
+        printList(head);
 
-        System.out.println("Original LL: ");
-        print(head);
-
-
-        System.out.println("Original LL: ");
-        print(copiedRandomPointers(head));
+        System.out.println("After Reversal: ");
+        printList(reverseGroup(head,k));
     }
 }
 

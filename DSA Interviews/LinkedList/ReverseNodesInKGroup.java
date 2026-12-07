@@ -1,6 +1,6 @@
 package LinkedList;
 
-public class ReverseNodesinKGroup {
+public class ReverseNodesInKGroup {
     static class Node {
         int val;
         Node next;
