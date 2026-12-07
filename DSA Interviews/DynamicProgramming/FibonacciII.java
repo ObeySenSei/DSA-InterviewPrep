@@ -1,7 +1,7 @@
 package DynamicProgramming;           ///  via  Tabulation (starting with our smallest ans 0,1 and build  towards the final ans)
 
 
-public class FibonacciDP2 {
+public class FibonacciII {
 
     public static int findFibonacci (int n) {
 

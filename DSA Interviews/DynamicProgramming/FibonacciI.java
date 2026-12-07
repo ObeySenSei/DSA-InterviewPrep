@@ -2,7 +2,7 @@ package DynamicProgramming;       ///  via Memoization
 
 import java.util.Arrays;
 
-public class FibonacciDP {
+public class FibonacciI {
 
     public static int findFibonacci (int n, int[] f) {
 
@@ -16,6 +16,7 @@ public class FibonacciDP {
 
         return f[n];
     }
+
     public static void main (String[]args){
         int n = 6;
         int[] f = new int[n + 1];     // n+1 because we need indices from 0 to 6. That makes it a total of 7 elements. (6+1)

@@ -1,6 +1,6 @@
 package DynamicProgramming;
 
-public class FibonacciRecursion {
+public class Fibonacci {
 
     public static int findFibonacci (int n){
         if (n <= 1) return n;             // For 0 and 1, Fibonacci is the same value.  Fib(0) = 0 and Fib(1) = 1.
