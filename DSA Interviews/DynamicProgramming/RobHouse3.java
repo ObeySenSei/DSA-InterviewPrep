@@ -1,6 +1,6 @@
 package DynamicProgramming;     // via Tabulation
 
-public class RobHosue3 {
+public class RobHouse3 {
 
     public static int rob(int[] nums){
 
