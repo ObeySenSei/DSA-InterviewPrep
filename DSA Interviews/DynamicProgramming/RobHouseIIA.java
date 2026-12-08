@@ -1,4 +1,4 @@
-package DynamicProgramming;
+package DynamicProgramming;     ///  via Tabulation
 
 public class RobHouseIIA {
 
