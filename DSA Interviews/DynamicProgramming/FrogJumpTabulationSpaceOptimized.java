@@ -20,7 +20,7 @@ public class FrogJumpTabulationSpaceOptimized {
             prev2 = prev;
             prev = current;
         }
-        return prev;
+        return prev;                         /// The previous current state becomes the new previous state.
     }
     public static void main(String[] args) {
 
