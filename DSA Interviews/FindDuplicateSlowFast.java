@@ -18,7 +18,7 @@ public class FindDuplicateSlowFast {
 
         //  The exact spot where they crash into each other a second time is our duplicate number !
 
-        fast = arr[0];                 // Then we initiate our fast pointer back to arr[0].
+        slow= arr[0];                 // Then we initiate our fast pointer back to arr[0].
         while (slow != fast) {
             slow = arr[slow];
             fast = arr[fast];         // This time we increment fast by +1 steps
@@ -28,3 +28,15 @@ public class FindDuplicateSlowFast {
                                      // contain our duplicate element.
     }
 }
+/**
+
+ The key takeaway: Two steps does not mean incrementing the index by 2 or moving forward by two consecutive positions.
+ It means performing two successive array lookups, where each lookup determines the next index.
+
+
+ One step = one transition from the current index to the index specified by its value.
+ That is the underlying mechanism that makes the array behave like a linked list, allowing Floyd's Cycle Detection to work.
+
+ - Slow = 1 lookup per iteration.
+ - Fast = 2 lookups per iteration.
+ */

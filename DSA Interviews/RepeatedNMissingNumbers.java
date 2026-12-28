@@ -17,18 +17,19 @@ public class RepeatedNMissingNumbers {
 
         Set<Integer> set = new HashSet<>();
 
-        int n = grid.length;
-        int a = -1, b = -1; //                  a = repeated, b = missing  or use    int repeated  /  int missing.
+        int n = grid.length;               //   n = 3, because there are 3 rows.
+        int a = -1, b = -1;                //   a = repeated, b = missing  or use    int repeated  /  int missing.
 
-        // Step 1: Find the repeated value using the Set
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+        /// Step 1: Find the repeated value using the Set
+
+        for (int i = 0; i < n; i++) {                // Both loops run from 0 to n - 1, but they control different dimensions of the 2D array.
+            for (int j = 0; j < n; j++) {            //  i represents the row index. j represents the column index.
 
                 if (set.contains(grid[i][j])) {      //  Have we already seen this exact number earlier in the grid ? grid[i][j]: is the current number our nested loops are sitting on right now at
-                    a = grid[i][j];                 // Found the repeated value
+                    a = grid[i][j];                  // Found the repeated value
 
                 } else {                      //  Else if we have laid eyes on this number for the first time,
-                    set.add(grid[i][j]);     //  adds it to the set (set.add(...)) so we can remember it for later cells.
+                    set.add(grid[i][j]);      //  adds it to the set (set.add(...)) so we can remember it for later cells.
                 }
             }
         }
@@ -45,6 +46,10 @@ public class RepeatedNMissingNumbers {
     }
 }
 /**
+
+ One important distinction: grid.length gives you the number of rows,
+ whereas grid[i].length gives you the number of columns in a particular row.
+
 
  set.contains(): This checks our HashSet (which acts like a memory log or a guest list of every number you've walked past so far).
 
@@ -63,4 +68,16 @@ public class RepeatedNMissingNumbers {
  That would find a number that is there, not the number that is missing.
 
 
+ int a = -1, b = -1;
+ This is called a sentinel value.
+
+ We initialize them to -1 because:
+ - a will eventually store the repeated number.
+ - b will eventually store the missing number.
+ - -1 indicates that we haven't found either value yet.
+
+
+ Complexity analysis
+ Time:               O(n²)	Traverse the n × n grid and check numbers from 1 to n². HashSet operations are O(1) on average.
+ Auxiliary Space:    O(n²)	HashSet stores up to n² distinct numbers.
  */
