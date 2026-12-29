@@ -2,7 +2,7 @@ import java.util.Arrays;
 
 public class NextPermutation{
     public static void main(String[] args) {
-        int[]arr = {1, 3, 5, 4, 2};
+        int[]arr = {1, 3, 5, 4, 2};                // [5,4,3,2,1] The value of Pivot will remain -1 in an array of Decreasing Oder. No NextPermutation available.
         int[] result = findNextPermutation(arr);
         System.out.println(Arrays.toString(result));
     }
@@ -15,7 +15,7 @@ public class NextPermutation{
 
         for(int i= n - 2; i>=0; i--){
             if(arr[i] < arr[i+1]){
-                pivot = i;
+                pivot = i;                // pivot = 3  Because pivot stores the index (position) of the pivot, not its actual value.
                 break;
             }
         }
@@ -36,7 +36,7 @@ public class NextPermutation{
         int left = pivot + 1;
         int right = n - 1;
 
-        while (left < right){          // Dryrun why (left < right) and not (left <= right). when our pointer is at left = right, the element will already be in its current position.
+        while (left < right){          // Dry-run why (left < right) and not (left <= right). when our pointer is at left = right, the element will already be in its current position.
             int temp = arr[left];
             arr[left] = arr[right];    // swaps with the value at the last index for the first run
             arr[right] = temp;
